@@ -29,7 +29,25 @@
     </nav>
 
     <div class="container mt-4">
+        @if(session('success'))
 
+        <div class="container mt-3">
+
+            <div class="alert alert-success alert-dismissible fade show">
+
+                {{ session('success') }}
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+                </button>
+
+            </div>
+
+        </div>
+
+        @endif
         @yield('content')
 
     </div>

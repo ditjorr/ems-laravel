@@ -12,91 +12,118 @@
 
         <div class="mb-3">
             <label>Nama</label>
-            <input type="text" name="name" class="form-control">
-        </div>
+            <input
+                type="text"
+                name="name"
+                class="form-control @error('name') is-invalid @enderror"
+                value="{{ old('name') }}">
 
-        <div class="mb-3">
-            <label>Email</label>
-            <input type="email" name="email" class="form-control">
-        </div>
-
-        <div class="mb-3">
-            <label>No HP</label>
-            <input type="text" name="phone" class="form-control">
-        </div>
-
-        <div class="mb-3">
-            <label>Gender</label>
-
-            <select name="gender" class="form-control">
-
-                <option value="">-- Pilih Gender --</option>
-
-                <option value="L">Laki-laki</option>
-
-                <option value="P">Perempuan</option>
-
-            </select>
+            @error('name')
+            <div class="invalid-feedback">
+                {{ $message }}
+            </div>
+            @enderror
 
         </div>
 
-        <div class="mb-3">
+        @enderror
+</div>
 
-            <label>Tanggal Lahir</label>
+<div class="mb-3">
+    <label>Email</label>
+    <input type="email"
+        name="email"
+        class="form-control"
+        value="{{ old('email') }}">
 
-            <input type="date"
-                name="birth_date"
-                class="form-control">
+    @error('email')
 
-        </div>
+    <div class="text-danger">
 
-        <div class="mb-3">
+        {{ $message }}
 
-            <label>Alamat</label>
+    </div>
 
-            <textarea name="address"
-                class="form-control"
-                rows="3"></textarea>
+    @enderror
+</div>
 
-        </div>
+<div class="mb-3">
+    <label>No HP</label>
+    <input type="text" name="phone" class="form-control">
+</div>
 
-        <div class="mb-3">
+<div class="mb-3">
+    <label>Gender</label>
 
-            <label>Department</label>
+    <select name="gender" class="form-control">
 
-            <input type="text"
-                name="department"
-                class="form-control">
+        <option value="">-- Pilih Gender --</option>
 
-        </div>
+        <option value="L">Laki-laki</option>
 
-        <div class="mb-3">
+        <option value="P">Perempuan</option>
 
-            <label>Position</label>
+    </select>
 
-            <input type="text"
-                name="position"
-                class="form-control">
+</div>
 
-        </div>
+<div class="mb-3">
 
-        <div class="mb-3">
+    <label>Tanggal Lahir</label>
 
-            <label>Salary</label>
+    <input type="date"
+        name="birth_date"
+        class="form-control">
 
-            <input type="number"
-                name="salary"
-                class="form-control">
+</div>
 
-        </div>
+<div class="mb-3">
 
-        <button class="btn btn-success">
+    <label>Alamat</label>
 
-            Simpan Employee
+    <textarea name="address"
+        class="form-control"
+        rows="3"></textarea>
 
-        </button>
+</div>
 
-    </form>
+<div class="mb-3">
+
+    <label>Department</label>
+
+    <input type="text"
+        name="department"
+        class="form-control">
+
+</div>
+
+<div class="mb-3">
+
+    <label>Position</label>
+
+    <input type="text"
+        name="position"
+        class="form-control">
+
+</div>
+
+<div class="mb-3">
+
+    <label>Salary</label>
+
+    <input type="number"
+        name="salary"
+        class="form-control">
+
+</div>
+
+<button class="btn btn-success">
+
+    Simpan Employee
+
+</button>
+
+</form>
 
 </div>
 
