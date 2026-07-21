@@ -6,9 +6,9 @@
 
     <h2>Employee List</h2>
 
-    <button class="btn btn-primary">
+    <a href="{{ url('/employees/create') }}" class="btn btn-primary">
         + Tambah Employee
-    </button>
+    </a>
 
 </div>
 
@@ -30,6 +30,24 @@
 
     <tbody>
 
+        @forelse($employees as $employee)
+
+        <tr>
+
+            <td>{{ $loop->iteration }}</td>
+
+            <td>{{ $employee->employee_code }}</td>
+
+            <td>{{ $employee->name }}</td>
+
+            <td>{{ $employee->department }}</td>
+
+            <td>{{ $employee->position }}</td>
+
+        </tr>
+
+        @empty
+
         <tr>
 
             <td colspan="5" class="text-center">
@@ -39,6 +57,8 @@
             </td>
 
         </tr>
+
+        @endforelse
 
     </tbody>
 
