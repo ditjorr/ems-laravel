@@ -29,11 +29,22 @@
 
         <div class="col-md-2">
 
-            <button class="btn btn-primary">
+            <button type="submit" class="btn btn-primary w-100">
 
                 Cari
 
             </button>
+
+        </div>
+
+        <div class="col-md-2">
+
+            <a href="{{ url('/employees') }}"
+                class="btn btn-secondary w-100">
+
+                Reset
+
+            </a>
 
         </div>
 
@@ -48,11 +59,13 @@
         <tr>
 
             <th>No</th>
+            <th>Foto</th>
             <th>Kode</th>
             <th>Nama</th>
             <th>Department</th>
             <th>Position</th>
             <th>Aksi</th>
+
 
         </tr>
 
@@ -65,6 +78,24 @@
         <tr>
 
             <td>{{ $loop->iteration }}</td>
+
+            <td>
+
+                @if($employee->photo)
+
+                <img src="{{ asset('storage/' . $employee->photo) }}"
+                    alt="Foto Employee"
+                    width="60"
+                    height="60"
+                    class="rounded object-fit-cover">
+
+                @else
+
+                <span>-</span>
+
+                @endif
+
+            </td>
 
             <td>{{ $employee->employee_code }}</td>
 
@@ -83,12 +114,13 @@
                 </a>
                 <form action="/employees/{{ $employee->id }}"
                     method="POST"
-                    style="display:inline;">
+                    class="delete-form d-inline">
 
                     @csrf
                     @method('DELETE')
 
-                    <button class="btn btn-danger btn-sm">
+                    <button type="submit"
+                        class="btn btn-danger btn-sm">
 
                         Delete
 
@@ -104,7 +136,7 @@
 
         <tr>
 
-            <td colspan="5" class="text-center">
+            <td colspan="7" class="text-center">
 
                 Belum ada data
 
