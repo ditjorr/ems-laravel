@@ -7,16 +7,20 @@ use App\Models\Employee;
 
 class EmployeeController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $employees = Employee::all();
+        $search = $request->search;
 
-        return view('employee.index', compact('employees'));
-    }
+        $employees = Employee::when($search, function ($query) use ($search) {
 
-    public function create()
-    {
-        return view('employee.create');
+            $query->where('name', 'like', "%{$search}%")
+                ->orWhere('email', 'like', "%{$search}%")
+                ->orWhere('department', 'like', "%{$search}%");
+        })
+            ->paginate(5)
+            ->withQueryString();
+
+        return view('employee.index', compact('employees', 'search'));
     }
 
     public function store(Request $request)
@@ -50,58 +54,60 @@ class EmployeeController extends Controller
                 'salary.numeric' => 'Salary harus berupa angka.',
             ]
         );
+        $lastEmployee = Employee::orderBy('id', 'desc')->first();
+
+        if ($lastEmployee) {
+            $lastNumber = (int) substr($lastEmployee->employee_code, 4);
+            $nextNumber = $lastNumber + 1;
+        } else {
+            $nextNumber = 1;
+        }
+
+        $employeeCode = 'EMP-' . str_pad($nextNumber, 5, '0', STR_PAD_LEFT);
 
         Employee::create([
-
-            'employee_code' => 'EMP-' . time(),
-
+            'employee_code' => $employeeCode,
             'name' => $request->name,
-
             'email' => $request->email,
-
             'phone' => $request->phone,
-
             'gender' => $request->gender,
-
             'birth_date' => $request->birth_date,
-
             'address' => $request->address,
-
             'department' => $request->department,
-
             'position' => $request->position,
-
             'salary' => $request->salary,
-
             'photo' => null,
-
         ]);
 
         return redirect('/employees')
             ->with('success', 'Employee berhasil ditambahkan.');
     }
+
     public function edit($id)
     {
         $employee = Employee::findOrFail($id);
 
         return view('employee.edit', compact('employee'));
     }
+
     public function update(Request $request, $id)
     {
         $employee = Employee::findOrFail($id);
 
+        $request->validate([
+            'name' => 'required|max:100',
+            'email' => 'required|email|unique:employees,email,' . $employee->id,
+            'phone' => 'nullable|max:20',
+            'department' => 'required',
+            'position' => 'required',
+        ]);
+
         $employee->update([
-
             'name' => $request->name,
-
             'email' => $request->email,
-
             'phone' => $request->phone,
-
             'department' => $request->department,
-
             'position' => $request->position,
-
         ]);
 
         return redirect('/employees')

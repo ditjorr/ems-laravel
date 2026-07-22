@@ -12,6 +12,35 @@
 
 </div>
 
+<form method="GET" action="{{ url('/employees') }}" class="mb-3">
+
+    <div class="row">
+
+        <div class="col-md-6">
+
+            <input
+                type="text"
+                name="search"
+                class="form-control"
+                placeholder="Cari nama, email atau department..."
+                value="{{ $search }}">
+
+        </div>
+
+        <div class="col-md-2">
+
+            <button class="btn btn-primary">
+
+                Cari
+
+            </button>
+
+        </div>
+
+    </div>
+
+</form>
+
 <table class="table table-bordered table-hover">
 
     <thead class="table-dark">
@@ -88,5 +117,10 @@
     </tbody>
 
 </table>
+<div class="mt-3">
+
+    {{ $employees->links() }}
+
+</div>
 
 @endsection
