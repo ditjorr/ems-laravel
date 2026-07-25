@@ -6,7 +6,7 @@
 
     <h2>Edit Employee</h2>
 
-    <form action="{{ url('/employees/'.$employee->id) }}"
+    <form action="{{ route('employees.update', $employee->id) }}"
         method="POST"
         enctype="multipart/form-data">
 
@@ -59,8 +59,14 @@
             <input
                 type="text"
                 name="phone"
-                class="form-control"
+                class="form-control @error('phone') is-invalid @enderror"
                 value="{{ old('phone', $employee->phone) }}">
+
+            @error('phone')
+            <div class="invalid-feedback">
+                {{ $message }}
+            </div>
+            @enderror
 
         </div>
 
@@ -69,7 +75,9 @@
 
             <label>Gender</label>
 
-            <select name="gender" class="form-control">
+            <select
+                name="gender"
+                class="form-control @error('gender') is-invalid @enderror">
 
                 <option value="">-- Pilih Gender --</option>
 
@@ -85,6 +93,12 @@
 
             </select>
 
+            @error('gender')
+            <div class="invalid-feedback">
+                {{ $message }}
+            </div>
+            @enderror
+
         </div>
 
         {{-- Tanggal Lahir --}}
@@ -95,8 +109,14 @@
             <input
                 type="date"
                 name="birth_date"
-                class="form-control"
+                class="form-control @error('birth_date') is-invalid @enderror"
                 value="{{ old('birth_date', $employee->birth_date) }}">
+
+            @error('birth_date')
+            <div class="invalid-feedback">
+                {{ $message }}
+            </div>
+            @enderror
 
         </div>
 
@@ -107,8 +127,14 @@
 
             <textarea
                 name="address"
-                class="form-control"
+                class="form-control @error('address') is-invalid @enderror"
                 rows="3">{{ old('address', $employee->address) }}</textarea>
+
+            @error('address')
+            <div class="invalid-feedback">
+                {{ $message }}
+            </div>
+            @enderror
 
         </div>
 
@@ -117,11 +143,31 @@
 
             <label>Department</label>
 
-            <input
-                type="text"
-                name="department"
-                class="form-control"
-                value="{{ old('department', $employee->department) }}">
+            <select
+                name="department_id"
+                class="form-control @error('department_id') is-invalid @enderror">
+
+                <option value="">-- Pilih Department --</option>
+
+                @foreach($departments as $department)
+
+                <option
+                    value="{{ $department->id }}"
+                    {{ old('department_id', $employee->department_id) == $department->id ? 'selected' : '' }}>
+
+                    {{ $department->name }}
+
+                </option>
+
+                @endforeach
+
+            </select>
+
+            @error('department_id')
+            <div class="invalid-feedback">
+                {{ $message }}
+            </div>
+            @enderror
 
         </div>
 
@@ -133,8 +179,14 @@
             <input
                 type="text"
                 name="position"
-                class="form-control"
+                class="form-control @error('position') is-invalid @enderror"
                 value="{{ old('position', $employee->position) }}">
+
+            @error('position')
+            <div class="invalid-feedback">
+                {{ $message }}
+            </div>
+            @enderror
 
         </div>
 
@@ -146,8 +198,14 @@
             <input
                 type="number"
                 name="salary"
-                class="form-control"
+                class="form-control @error('salary') is-invalid @enderror"
                 value="{{ old('salary', $employee->salary) }}">
+
+            @error('salary')
+            <div class="invalid-feedback">
+                {{ $message }}
+            </div>
+            @enderror
 
         </div>
 
@@ -160,7 +218,7 @@
 
             @if($employee->photo)
 
-            <img src="{{ asset('storage/'.$employee->photo) }}"
+            <img src="{{ asset('storage/' . $employee->photo) }}"
                 alt="Foto Employee"
                 width="120"
                 class="img-thumbnail mb-2">
@@ -181,20 +239,16 @@
             <input
                 type="file"
                 name="photo"
-                class="form-control">
+                class="form-control @error('photo') is-invalid @enderror">
 
             <small class="text-muted">
                 Kosongkan jika tidak ingin mengganti foto.
             </small>
 
             @error('photo')
-
-            <div class="text-danger">
-
+            <div class="invalid-feedback">
                 {{ $message }}
-
             </div>
-
             @enderror
 
         </div>
@@ -205,7 +259,7 @@
 
         </button>
 
-        <a href="{{ url('/employees') }}"
+        <a href="{{ route('employees.index') }}"
             class="btn btn-secondary">
 
             Kembali

@@ -6,13 +6,14 @@
 
     <h2>Employee List</h2>
 
-    <a href="{{ url('/employees/create') }}" class="btn btn-primary">
-        + Tambah Employee
+    <a href="{{ route('employees.create') }}" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i>
+        Tambah Employee
     </a>
 
 </div>
 
-<form method="GET" action="{{ url('/employees') }}" class="mb-3">
+<form method="GET" action="{{ route('employees.index') }}" class="mb-3">
 
     <div class="row">
 
@@ -29,7 +30,9 @@
 
         <div class="col-md-2">
 
-            <button type="submit" class="btn btn-primary w-100">
+            <button
+                type="submit"
+                class="btn btn-primary w-100">
 
                 Cari
 
@@ -39,7 +42,7 @@
 
         <div class="col-md-2">
 
-            <a href="{{ url('/employees') }}"
+            <a href="{{ route('employees.index') }}"
                 class="btn btn-secondary w-100">
 
                 Reset
@@ -52,20 +55,19 @@
 
 </form>
 
-<table class="table table-bordered table-hover">
+<table class="table table-bordered table-hover align-middle">
 
     <thead class="table-dark">
 
         <tr>
 
-            <th>No</th>
-            <th>Foto</th>
+            <th width="60">No</th>
+            <th width="80">Foto</th>
             <th>Kode</th>
             <th>Nama</th>
             <th>Department</th>
             <th>Position</th>
-            <th>Aksi</th>
-
+            <th width="170">Aksi</th>
 
         </tr>
 
@@ -77,13 +79,18 @@
 
         <tr>
 
-            <td>{{ $loop->iteration }}</td>
+            <td>
+
+                {{ $loop->iteration + ($employees->firstItem() - 1) }}
+
+            </td>
 
             <td>
 
                 @if($employee->photo)
 
-                <img src="{{ asset('storage/' . $employee->photo) }}"
+                <img
+                    src="{{ asset('storage/' . $employee->photo) }}"
                     alt="Foto Employee"
                     width="60"
                     height="60"
@@ -97,29 +104,50 @@
 
             </td>
 
-            <td>{{ $employee->employee_code }}</td>
-
-            <td>{{ $employee->name }}</td>
-
-            <td>{{ $employee->department }}</td>
-
-            <td>{{ $employee->position }}</td>
             <td>
 
-                <a href="/employees/{{ $employee->id }}/edit"
+                {{ $employee->employee_code }}
+
+            </td>
+
+            <td>
+
+                {{ $employee->name }}
+
+            </td>
+
+            <td>
+
+                {{ $employee->department?->name ?? '-' }}
+
+            </td>
+
+            <td>
+
+                {{ $employee->position }}
+
+            </td>
+
+            <td>
+
+                <a
+                    href="{{ route('employees.edit', $employee->id) }}"
                     class="btn btn-warning btn-sm">
 
                     Edit
 
                 </a>
-                <form action="/employees/{{ $employee->id }}"
+
+                <form
+                    action="{{ route('employees.destroy', $employee->id) }}"
                     method="POST"
                     class="delete-form d-inline">
 
                     @csrf
                     @method('DELETE')
 
-                    <button type="submit"
+                    <button
+                        type="submit"
                         class="btn btn-danger btn-sm">
 
                         Delete
@@ -138,7 +166,7 @@
 
             <td colspan="7" class="text-center">
 
-                Belum ada data
+                Belum ada data.
 
             </td>
 
@@ -149,6 +177,7 @@
     </tbody>
 
 </table>
+
 <div class="mt-3">
 
     {{ $employees->links() }}

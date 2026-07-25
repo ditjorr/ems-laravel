@@ -37,16 +37,23 @@
                 <ul class="navbar-nav me-auto">
 
                     <li class="nav-item">
-                        <a class="nav-link"
+                        <a class="nav-link {{ request()->routeIs('dashboard') ? 'active fw-bold' : '' }}"
                             href="{{ route('dashboard') }}">
-                            Dashboard
+                            <i class="bi bi-speedometer2"></i> Dashboard
                         </a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link"
+                        <a class="nav-link {{ request()->routeIs('employees.*') ? 'active fw-bold' : '' }}"
                             href="{{ route('employees.index') }}">
-                            Employee
+                            <i class="bi bi-people-fill"></i> Employees
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('departments.*') ? 'active fw-bold' : '' }}"
+                            href="{{ route('departments.index') }}">
+                            <i class="bi bi-building"></i> Departments
                         </a>
                     </li>
 
@@ -55,19 +62,16 @@
                 @auth
 
                 <span class="text-white me-3">
+                    <i class="bi bi-person-circle"></i>
                     {{ Auth::user()->name }}
                 </span>
 
                 <form action="{{ route('logout') }}" method="POST">
-
                     @csrf
 
                     <button class="btn btn-outline-light btn-sm">
-
-                        Logout
-
+                        <i class="bi bi-box-arrow-right"></i> Logout
                     </button>
-
                 </form>
 
                 @endauth

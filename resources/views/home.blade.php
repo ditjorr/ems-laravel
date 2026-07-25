@@ -177,7 +177,7 @@
 
                                 <td>{{ $employee->name }}</td>
 
-                                <td>{{ $employee->department }}</td>
+                                <td>{{ $employee->department?->name ?? '-' }}</td>
 
                                 <td>{{ $employee->position }}</td>
 
@@ -220,7 +220,7 @@
 
                 <div class="card-body d-grid gap-3">
 
-                    <a href="{{ url('/employees/create') }}"
+                    <a href="{{ route('employees.create') }}"
                         class="btn btn-success">
 
                         <i class="bi bi-person-plus-fill"></i>

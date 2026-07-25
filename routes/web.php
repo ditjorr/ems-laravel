@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\DepartmentController;
 
 /*
 |--------------------------------------------------------------------------
@@ -17,7 +18,7 @@ Route::get('/', function () {
     return redirect()->route('dashboard');
 });
 
-// Semua route di bawah ini hanya bisa diakses setelah login
+/// Semua route di bawah ini hanya bisa diakses setelah login
 Route::middleware(['auth'])->group(function () {
 
     // Dashboard
@@ -26,6 +27,9 @@ Route::middleware(['auth'])->group(function () {
 
     // Employee CRUD
     Route::resource('employees', EmployeeController::class);
+
+    // Department CRUD
+    Route::resource('departments', DepartmentController::class);
 
     // Profile
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
