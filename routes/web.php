@@ -2,13 +2,36 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\EmployeeController;
 
-Route::get('/', [HomeController::class, 'index']);
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+*/
 
-Route::get('/employees', [EmployeeController::class, 'index']);
-Route::get('/employees/create', [EmployeeController::class, 'create']);
-Route::post('/employees', [EmployeeController::class, 'store']);
-Route::get('/employees/{id}/edit', [EmployeeController::class, 'edit']);
-Route::put('/employees/{id}', [EmployeeController::class, 'update']);
-Route::delete('/employees/{id}', [EmployeeController::class, 'destroy']);
+// Redirect ke dashboard jika sudah login,
+// jika belum login diarahkan ke halaman login
+Route::get('/', function () {
+    return redirect()->route('dashboard');
+});
+
+// Semua route di bawah ini hanya bisa diakses setelah login
+Route::middleware(['auth'])->group(function () {
+
+    // Dashboard
+    Route::get('/dashboard', [HomeController::class, 'index'])
+        ->name('dashboard');
+
+    // Employee CRUD
+    Route::resource('employees', EmployeeController::class);
+
+    // Profile
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+// Route authentication bawaan Breeze
+require __DIR__ . '/auth.php';
