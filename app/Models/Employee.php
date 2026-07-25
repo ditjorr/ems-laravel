@@ -3,11 +3,11 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Employee extends Model
 {
     protected $fillable = [
-
         'employee_code',
         'name',
         'email',
@@ -15,10 +15,17 @@ class Employee extends Model
         'gender',
         'birth_date',
         'address',
-        'department',
+        'department_id',
         'position',
         'salary',
-        'photo'
-
+        'photo',
     ];
+
+    /**
+     * Satu employee dimiliki oleh satu department.
+     */
+    public function department(): BelongsTo
+    {
+        return $this->belongsTo(Department::class);
+    }
 }

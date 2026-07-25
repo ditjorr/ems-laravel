@@ -26,7 +26,9 @@ return new class extends Migration
 
             $table->text('address')->nullable();
 
-            $table->string('department');
+            $table->foreignId('department_id')
+                ->constrained()
+                ->restrictOnDelete();
 
             $table->string('position');
 
